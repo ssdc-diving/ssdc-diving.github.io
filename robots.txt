@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ssdc-diving.github.io/sitemap.xml
