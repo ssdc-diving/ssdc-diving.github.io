@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samudera Scuba Diving Club (SSDC)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --deep-blue: #002349;
+            --ocean-blue: #006994;
+            --light-blue: #0099cc;
+            --silver: #c0c0c0;
+            --light-silver: #e0e0e0;
+            --dark-silver: #a0a0a0;
+            --gold: #957C3D;
+            --white: #ffffff;
+            --black: #222222;
+            --off-white: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: 
+                linear-gradient(rgba(0, 35, 73, 0.85), rgba(0, 105, 148, 0.85)),
+                url('ssdc%20versi%201.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--ocean-blue) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        /* Logo baru tanpa bingkai */
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        
+        .logo-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .club-name {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .club-name h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .club-name p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--gold);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: 
+                linear-gradient(rgba(0, 35, 73, 0.85), rgba(0, 105, 148, 0.85)),
+                url('ssdc%20versi%201.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--gold);
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 0L0 0 0 120 1200 120 1200 0Z" fill="%23f0f8ff"></path></svg>');
+            background-size: cover;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 2rem;
+            z-index: 2;
+            position: relative;
+            background: rgba(0, 35, 73, 0.7);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1.5s ease;
+            color: var(--gold);
+        }
+        
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1.5s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 2s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--deep-blue);
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--gold);
+            padding: 0.6rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            margin-top: 15px;
+        }
+        
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--deep-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-secondary:hover::before {
+            left: 100%;
+        }
+        
+        /* Animasi Profesional */
+        .professional-animation {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        .diver-animation {
+            bottom: 20%;
+            left: 10%;
+            width: 120px;
+            animation: diverMove 15s infinite ease-in-out;
+        }
+        
+        .propeller-animation {
+            top: 20%;
+            right: 10%;
+            width: 80px;
+            animation: spin 8s infinite linear;
+        }
+        
+        @keyframes diverMove {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(20px) rotate(5deg); }
+            50% { transform: translateY(0) translateX(40px) rotate(0deg); }
+            75% { transform: translateY(20px) translateX(20px) rotate(-5deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--deep-blue);
+            display: inline-block;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Philosophy Section */
+        .philosophy {
+            background: linear-gradient(135deg, #002349 0%, #006994 100%);
+            border-radius: 20px;
+            margin: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            color: #f0f8ff;
+        }
+        
+        /* Logo Filosofi */
+        .philosophy-logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        
+        .philosophy-logo {
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            padding: 20px;
+        }
+        
+        .philosophy-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+            transition: transform 0.5s ease;
+        }
+        
+        .philosophy-logo:hover img {
+            transform: scale(1.05);
+        }
+        
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .philosophy-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            color: #f0f8ff;
+            box-shadow: 0 10px 30px rgba(0, 102, 153, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: 1px solid rgba(149, 124, 61, 0.5);
+        }
+        
+        .philosophy-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .philosophy-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 102, 153, 0.3);
+        }
+        
+        .philosophy-item:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .philosophy-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .philosophy-item p {
+            color: #e0f0ff;
+            line-height: 1.8;
+        }
+        
+        /* Services Section */
+        .services {
+            background: rgba(240, 248, 255, 0.9);
+            border-radius: 20px;
+            margin: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--light-blue);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 102, 153, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--light-blue);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--ocean-blue) 100%);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+        
+        .service-card:hover .service-icon::before {
+            transform: translateX(100%);
+        }
+        
+        .service-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .service-content p {
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-action {
+            margin-top: auto;
+        }
+        
+        /* Why Us Section */
+        .why-us {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--ocean-blue) 100%);
+            color: var(--white);
+            border-radius: 20px;
+            margin: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--gold);
+        }
+        
+        .why-us .section-title h2 {
+            color: var(--white);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: 1px solid var(--gold);
+        }
+        
+        .benefit-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .benefit-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .benefit-item:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .benefit-item i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-item:hover i {
+            transform: scale(1.2);
+        }
+        
+        .benefit-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: 
+                linear-gradient(rgba(0, 35, 73, 0.9), rgba(0, 105, 148, 0.9)),
+                url('ssdc%20versi%201.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            color: var(--white);
+            padding: 6rem 2rem;
+            position: relative;
+            border-top: 5px solid var(--gold);
+            border-bottom: 5px solid var(--gold);
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cta p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--deep-blue);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            position: relative;
+        }
+        
+        .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: bubbleUp 15s infinite linear;
+        }
+        
+        @keyframes bubbleUp {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(20px);
+                opacity: 0;
+            }
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        /* Logo footer */
+        .footer-logo .logo-img {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .footer-logo p {
+            opacity: 0.8;
+            line-height: 1.8;
+            text-align: center;
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-links h3::after,
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--light-silver);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .footer-contact p:hover {
+            transform: translateX(5px);
+        }
+        
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .diver-animation, .propeller-animation {
+                display: none;
+            }
+            
+            .philosophy, .services, .why-us {
+                margin: 1rem;
+                padding: 3rem 1rem;
+            }
+            
+            .philosophy-logo {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .logo-img {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .footer-logo {
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-links, .footer-contact {
+                text-align: center;
+            }
+            
+            .footer-links h3::after, 
+            .footer-contact h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 3rem 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+            
+            .club-name h1 {
+                font-size: 1.5rem;
+            }
+            
+            .club-name p {
+                font-size: 0.8rem;
+            }
+            
+            nav a {
+                font-size: 1rem;
+            }
+            
+            .philosophy-logo {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .service-content h3, 
+            .benefit-item h3, 
+            .philosophy-item h3 {
+                font-size: 1.3rem;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+            
+            .cta p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content {
+                padding: 1.5rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .philosophy-logo {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .footer-logo .logo-img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <!-- Logo baru tanpa bingkai -->
+                <div class="logo-img">
+                    <img src="SSDC%20logo%20n.b.png" alt="SSDC Logo">
+                </div>
+                <div class="club-name">
+                    <h1>SSDC</h1>
+                    <p>SAMUDERA SCUBA DIVING CLUB</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#services"><i class="fas fa-concierge-bell"></i> Layanan</a></li>
+                    <li><a href="#why-us"><i class="fas fa-star"></i> Keunggulan</a></li>
+                    <li><a href="#philosophy"><i class="fas fa-water"></i> Filosofi</a></li>
+                    <li><a href="#contact"><i class="fas fa-phone"></i> Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Animasi profesional -->
+        <div class="professional-animation diver-animation">
+            <i class="fas fa-swimmer" style="font-size: 5rem; color: rgba(255,255,255,0.7);"></i>
+        </div>
+        
+        <div class="professional-animation propeller-animation">
+            <i class="fas fa-fan" style="font-size: 4rem; color: rgba(255,255,255,0.7);"></i>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Selamat Datang di Samudera Scuba Diving Club (SSDC)</h1>
+            <h2>Profesionalisme dalam Setiap Penyelaman</h2>
+            <p>SSDC adalah tim profesional yang berdedikasi dalam dunia penyelaman bawah laut. Berbasis pada nilai keamanan, solidaritas, dan eksplorasi, kami hadir untuk mendampingi siapa pun yang ingin menjelajahi keindahan laut dengan aman, nyaman, dan penuh makna.</p>
+            <a href="#services" class="btn">Lihat Layanan Kami</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-down">
+                <h2>Apa yang Kami Tawarkan?</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-right" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-hard-hat" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Jasa Penyelaman Bawah Laut</h3>
+                        <p>Kami menyediakan layanan penyelaman profesional untuk berbagai kebutuhan, termasuk inspeksi bawah air, dokumentasi visual, dan eksplorasi lokasi. Didukung oleh penyelam bersertifikasi dan peralatan standar internasional.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-aos="fade-right" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Pelatihan Dasar Penyelaman</h3>
+                        <p>Baru pertama kali menyelam? Kami menyediakan pelatihan penyelaman dasar yang menyenangkan dan aman, dipandu oleh instruktur berpengalaman. Cocok untuk pemula yang ingin mengenal dunia bawah laut secara bertahap.</p>
+                        <div class="service-action">
+                            <a href="https://lucif66.github.io/formulir-ssdc/" class="btn-secondary">Daftar Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card" data-aos="fade-right" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Jasa Pendamping Penyelaman (Dive Buddy Service)</h3>
+                        <p>Baik Anda solo diver maupun wisatawan laut, kami siap menjadi pendamping penyelaman Anda. Layanan ini memastikan penyelaman Anda lebih aman dan berkesan dengan dukungan profesional dari tim kami.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="why-us">
+        <div class="container">
+            <div class="section-title" data-aos="fade-down">
+                <h2>Mengapa Memilih SSDC?</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Profesional & Bersertifikat</h3>
+                    <p>Tim penyelam bersertifikat internasional dengan pengalaman bertahun-tahun</p>
+                </div>
+                <div class="benefit-item" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Fokus pada Keamanan dan Kenyamanan</h3>
+                    <p>Prioritas utama kami adalah keselamatan dan kenyamanan setiap penyelam</p>
+                </div>
+                <div class="benefit-item" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Berpengalaman di Berbagai Medan Laut</h3>
+                    <p>Pengalaman menyelam di berbagai lokasi dengan kondisi laut berbeda</p>
+                </div>
+                <div class="benefit-item" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Pendekatan Ramah & Edukatif</h3>
+                    <p>Pendekatan yang ramah dan edukatif untuk semua tingkatan penyelam</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="philosophy">
+        <div class="container">
+            <div class="section-title" data-aos="fade-down">
+                <h2>Filosofi Logo SSDC</h2>
+            </div>
+            
+            <!-- Logo Filosofi -->
+            <div class="philosophy-logo-container" data-aos="zoom-in">
+                <div class="philosophy-logo">
+                    <img src="SSDC%20logo%20n.b.png" alt="SSDC Philosophy Logo">
+                </div>
+            </div>
+            
+            <div class="philosophy-grid">
+                <div class="philosophy-item" data-aos="fade-up" data-aos-delay="100">
+                    <h3>1. Bentuk Lingkaran</h3>
+                    <p>Bentuk lingkaran melambangkan kesatuan, kontinuitas, dan kekompakan. Ini mencerminkan solidaritas antaranggotanya dalam menjelajahi dan menjaga dunia bawah laut.</p>
+                </div>
+                <div class="philosophy-item" data-aos="fade-up" data-aos-delay="150">
+                    <h3>2. Bingkai Rantai Kapal (warna perak)</h3>
+                    <p>Rantai kapal menunjukkan kekuatan, koneksi, dan keterikatan yang kuat antaranggota klub. Warna perak memberi kesan profesionalisme dan integritas, sejalan dengan semangat klub dalam menyelam secara aman dan bertanggung jawab.</p>
+                </div>
+                <div class="philosophy-item" data-aos="fade-up" data-aos-delay="200">
+                    <h3>3. Tali di Luar Rantai</h3>
+                    <p>Tali melingkar di luar rantai memperkuat simbol pengamanan dan perlindungan, mencerminkan budaya keselamatan yang dijunjung tinggi oleh klub saat menyelam.</p>
+                </div>
+                <div class="philosophy-item" data-aos="fade-up" data-aos-delay="250">
+                    <h3>4. Penyelam dengan Senter</h3>
+                    <p>Figur penyelam menunjukkan inti kegiatan klub: eksplorasi bawah laut. Sorotan cahaya dari senter menggambarkan penerangan, pencarian pengetahuan, dan semangat petualangan dalam mengeksplorasi dunia laut yang luas dan misterius.</p>
+                </div>
+                <div class="philosophy-item" data-aos="fade-up" data-aos-delay="300">
+                    <h3>5. Baling-baling Kapal</h3>
+                    <p>Baling-baling melambangkan gerak maju dan kemajuan. Elemen ini diletakkan di bagian bawah sebagai fondasi yang menandakan bahwa kemajuan klub berasal dari kerja keras dan solidaritas para anggotanya.</p>
+                </div>
+                <div class="philosophy-item" data-aos="fade-up" data-aos-delay="350">
+                    <h3>6. Warna Dominan Biru Laut Gelap & Perak</h3>
+                    <p>Biru laut gelap: melambangkan kedalaman, ketenangan, dan kebijaksanaan yang didapat dari penyelaman.</p>
+                    <p>Perak: menunjukkan ketegasan, profesionalisme, dan nilai tinggi terhadap keamanan serta standar operasional.</p>
+                </div>
+                <div class="philosophy-item" data-aos="fade-up" data-aos-delay="400">
+                    <h3>7. Tulisan "SSDC" dan "Samudera Scuba Diving Club"</h3>
+                    <p>Penggunaan huruf kapital memberi kesan tegas dan formal, menunjukkan bahwa SSDC adalah klub yang terstruktur, terpercaya, dan terbuka untuk siapa saja yang mencintai laut.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 data-aos="fade-down">Mari jelajahi samudera bersama kami.</h2>
+            <p data-aos="fade-up">Samudera Scuba Diving Club - Menyelam Lebih Dalam, Menyelam Lebih Bermakna.</p>
+            <a href="#contact" class="btn" data-aos="zoom-in">Hubungi Kami Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="bubbles" id="bubbles-container"></div>
+        
+        <div class="footer-content">
+            <div class="footer-logo">
+                <!-- Logo footer -->
+                <div class="logo-img">
+                    <img src="SSDC%20v.1%20n.b.png" alt="SSDC Logo">
+                </div>
+                <p>SSDC adalah tim profesional yang berdedikasi dalam dunia penyelaman bawah laut. Berbasis pada nilai keamanan, solidaritas, dan eksplorasi.</p>
+                <p>Menyelam Lebih Dalam, Menyelam Lebih Bermakna.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Tautan Cepat</h3>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Layanan</a></li>
+                    <li><a href="#why-us"><i class="fas fa-chevron-right"></i> Keunggulan</a></li>
+                    <li><a href="#philosophy"><i class="fas fa-chevron-right"></i> Filosofi</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Kontak Kami</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. jendral sudirman, Kalimantan Utara, Tarakan</p>
+                <p><i class="fas fa-phone"></i> +62 822 5603 3500</p>
+                <p><i class="fas fa-envelope"></i> elia.samudra@gmail.com</p>
+                <p><i class="fas fa-clock"></i> Senin - Sabtu: 08:00 - 17:00</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/ssdc.borneo/"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Samudera Scuba Diving Club (SSDC). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-in-out'
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'linear-gradient(135deg, rgba(0, 35, 73, 0.95) 0%, rgba(0, 105, 148, 0.95) 100%)';
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, var(--deep-blue) 0%, var(--ocean-blue) 100%)';
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // Create bubbles for footer
+        const bubblesContainer = document.getElementById('bubbles-container');
+        for (let i = 0; i < 20; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // Random properties
+            const size = Math.random() * 20 + 5;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 20 + 10;
+            const delay = Math.random() * 15;
+            
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${left}%`;
+            bubble.style.animationDuration = `${duration}s`;
+            bubble.style.animationDelay = `${delay}s`;
+            
+            bubblesContainer.appendChild(bubble);
+        }
+    </script>
+</body>
+</html>
